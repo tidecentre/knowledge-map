@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDE Knowledge Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+/* Plan: the TIDE Website prototype's system (Oxford navy, white, navy tints; Newsreader; the logo the only colour).
+   One bold thing: the plate fills as eighteen years of papers arrive. Everything else is quiet bands and hairline cards. */
+:root{color-scheme:light;--navy:#002147;--trench:#14325A;--deep:#8496AC;--mid:#B3C0CF;--shallow:#D9E0E8;--shore:#F2F4F7;--white:#FFFFFF;
+--bg:var(--shore);--plate:#FFFFFF;--edge:#002147;--ink:#002147;--mute:#4A6283;--sans:Newsreader,Georgia,serif}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--white);color:var(--ink);font:17px/1.5 var(--sans);overflow-x:clip}
+button,input{font:400 15px/1.2 var(--sans);color:var(--ink)}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}.in{max-width:1320px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#lineage svg path.lk{transition:opacity .15s}#lineage svg.hl path.lk{opacity:.07}#lineage svg.hl path.lk.on{stroke:#000;opacity:1}#lineage svg.hl g.clk{opacity:.3}#lineage svg.hl g.clk.on{opacity:1}#lineage svg.hl g.clk.on text{font-weight:600;fill:#000}#lineage svg.hl g.clk.on rect[stroke]{stroke:#000}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--shallow);padding-top:44px;padding-bottom:44px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap;margin-bottom:38px}
+.marks{display:flex;align-items:center;gap:16px}.logo{display:block;width:84px;height:auto;margin:15px 0}.sep{display:block;flex:none;height:84px;width:auto}
+
+
+.views{display:flex;flex-wrap:wrap;gap:8px 26px}
+.views button,.modes button,.tool{background:none;border:0;padding:4px 0;cursor:pointer;border-bottom:1px solid transparent}
+.views button[aria-pressed=true],.modes button[aria-pressed=true]{border-bottom-color:var(--navy);font-style:italic}
+.lead{align-items:baseline;gap:8px 34px;padding:2px 0 14px;margin-bottom:12px;border-bottom:1px solid var(--navy)}
+.lead{align-items:center;gap:12px 14px}
+.lead button[data-view]{font:400 clamp(24px,2.7vw,34px)/1.1 var(--sans);letter-spacing:-.015em;color:var(--mute);background:none;border:0;border-bottom:3px solid transparent;padding:4px 0 7px;margin-right:18px;transition:color .2s,border-color .2s}
+.lead button[data-view]:hover{color:var(--navy);border-bottom-color:var(--mid)}
+.lead button[data-view][aria-pressed=true]{color:var(--navy);font-style:italic;border-bottom-color:var(--navy)}
+.lead .vl{font-size:13px;color:var(--mute);font-style:italic;margin-right:6px}
+@media(max-width:620px){.lead .vl{display:none}.lead button[data-view]{font-size:23px;margin-right:10px}}
+.lead #lucky{margin-left:auto;background:none;color:var(--mute);border:0;border-bottom:1px solid var(--mid);padding:3px 0;font-style:italic;font-size:16px;transition:color .2s,border-color .2s}
+.lead #lucky::after{content:' \2192'}.lead #lucky:hover{color:var(--navy);border-bottom-color:var(--navy)}
+.hgrid{display:block;max-width:980px}
+h1{font:300 clamp(34px,4.4vw,62px)/1.05 var(--sans);letter-spacing:-.022em;margin:0;text-wrap:balance}
+h1 em{font-weight:300}
+.sub{font-size:clamp(17px,1.4vw,20px);max-width:52ch;margin:18px 0 0;color:var(--trench)}
+#doors{list-style:none;margin:0;padding:0;border-top:1px solid var(--navy)}
+#doors li{border-bottom:1px solid var(--navy)}
+#doors button{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:baseline;width:100%;background:none;border:0;padding:14px 2px;text-align:left;cursor:pointer;font-size:19px;transition:padding .25s,background .25s}
+#doors i{font-style:italic;color:var(--mute);font-size:14px}#doors b{font-weight:400;transition:transform .25s}
+#doors button:hover{background:var(--white);padding-left:12px}#doors button:hover b{transform:translateX(5px)}
+.hero{position:relative;overflow:hidden;padding-bottom:110px!important}.hero .in{position:relative;z-index:1}
+.tide-edge{position:absolute;left:0;right:0;bottom:-1px;height:clamp(54px,6vw,84px);pointer-events:none}.tide-edge svg{display:block;width:100%;height:100%}
+.wv{animation:drift var(--t) linear infinite}
+@keyframes drift{to{transform:translateX(calc(-1 * var(--p)))}}
+@keyframes drift{to{transform:translateX(calc(-1 * var(--p)))}}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}}
+</style>
+<div class="band hero"><div class="tide-edge"><svg viewBox="0 0 1600 80" preserveAspectRatio="none" aria-hidden="true"><path class="wv" style="--p:800px;--t:46s" fill="#B3C0CF" d="M0 34 Q200.0 18 400.0 34 T800 34 T1200 34 T1600 34 T2000 34 T2400 34 T2800 34 T3200 34 V80 H0Z"/><path class="wv" style="--p:640px;--t:34s" fill="#F2F4F7" d="M0 56 Q160.0 44 320.0 56 T640 56 T960 56 T1280 56 T1600 56 T1920 56 T2240 56 T2560 56 T2880 56 T3200 56 V80 H0Z"/></svg></div><div class="in">
+  <div class="hgrid">
+    <div>
+      <h1>Eighteen years of thinking on technology and industrialisation, drawn as <em>one map you can play</em>.</h1>
+      <p class="sub">The TIDE Knowledge Map is based on 4,209 pages across 102 working papers and ten briefs and reports from the centre and its predecessors, and shows what connects them.</p>
+    </div>
+    
+  </div>
+</div></div>
+
+<style>
+.work{background:var(--white);padding-top:10px;padding-bottom:40px}
+.sheet{background:var(--white);border:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
+.fig{padding:14px 28px 16px 0;border-right:1px solid var(--shallow)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--shallow);font-size:15px}
+.modes{display:flex;flex-wrap:wrap;gap:8px 20px}.modes .gl{color:var(--mute);font-style:italic;font-size:13px;align-self:center}.modenote{margin:10px 0 0;font-size:14.5px;color:var(--mute);font-style:italic}
+.ctl input[type=search]{background:none;border:0;border-bottom:1px solid var(--navy);border-radius:0;padding:5px 0;min-width:200px;flex:1 1 200px;max-width:280px}
+.ctl input::placeholder{color:var(--mute);font-style:italic}
+.ctl label{display:flex;gap:7px;align-items:center;cursor:pointer}
+.era{background:none;border:0;padding:4px 0;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.era[aria-pressed=false]{opacity:.4;text-decoration:line-through}
+.sq{display:inline-block;width:11px;height:11px;flex:none;border:1px solid var(--navy)}.eras{display:flex;gap:6px 16px;flex-wrap:wrap}
+[hidden]{display:none!important}
+figure{margin:0;scroll-margin-top:12px}.stage{position:relative;overflow:hidden}
+canvas#cv{display:block;touch-action:pan-y}
+#mlist{padding-top:44px}.mrow,.alist button{display:grid;gap:4px;width:100%;background:none;border:0;border-bottom:1px solid var(--mid);padding:11px 0;text-align:left;cursor:pointer}
+.mrow b,.alist b{font:italic 500 19px/1.2 var(--sans)}.mrow span,.alist span{color:var(--mute);font-size:14.5px}.alist em{color:var(--mute);font-size:14px}.alist{list-style:none;margin:0;padding:0}
+.mbar{display:flex;height:14px;border:1px solid var(--navy);background:var(--white);min-width:10px}.mbar i{display:block;height:100%}
+@media(max-width:620px){.ticks span:nth-child(2),.ticks span:nth-child(3){display:none}.lead #lucky{margin-left:0}.fig{padding:12px 0 14px}aside{padding:16px 0 20px}}
+#crumbs{position:absolute;left:0;top:8px;display:flex;gap:10px;align-items:center;font-size:15px;color:var(--mute)}
+#crumbs button{background:none;border:0;border-bottom:1px solid var(--navy);padding:2px 0;cursor:pointer}#crumbs button:disabled{border-color:transparent;cursor:default;color:var(--mute)}
+#crumbs b{color:var(--ink);font-weight:500;font-style:italic}
+#zoom{position:absolute;right:4px;top:4px;display:flex;gap:8px}
+#zoom button{width:34px;height:34px;border:1px solid var(--navy);background:var(--white);cursor:pointer;font-size:18px}
+#scrub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:center;border-top:1px solid var(--shallow);padding-top:12px}
+#play{background:var(--navy);color:var(--white);border:1px solid var(--navy);padding:9px 18px;cursor:pointer;font-style:italic;min-width:84px;box-shadow:4px 4px 0 var(--mid);transition:box-shadow .2s,transform .2s}
+#play:hover{box-shadow:6px 6px 0 var(--mid);transform:translate(-1px,-1px)}
+.track{position:relative;padding-top:4px}
+#time{width:100%;appearance:none;-webkit-appearance:none;height:22px;background:linear-gradient(90deg,#B3C0CF 0 34%,#8496AC 34% 86.4%,#002147 86.4% 100%) center/100% 6px no-repeat;cursor:pointer;margin:0}
+#time::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--white);border:2px solid var(--navy);transform:rotate(45deg);box-shadow:2px 2px 0 var(--mid)}
+#time::-moz-range-thumb{width:16px;height:16px;background:var(--white);border:2px solid var(--navy);border-radius:0;transform:rotate(45deg)}
+.ticks{position:relative;display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);font-style:italic;white-space:nowrap}.ticks span[style]{position:absolute;top:0}.ticks .end{visibility:hidden}@media(max-width:620px){.ticks .end{visibility:visible}}
+#tlabel{grid-column:1/-1;display:flex;gap:14px;align-items:baseline;min-height:26px;font-size:15px;flex-wrap:wrap}
+#tlabel b{font-weight:500;font-style:italic;white-space:nowrap}#tlabel span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 200px}
+figcaption{font-size:14.5px;color:var(--mute);margin:10px 0 0;max-width:88ch;min-height:44px}
+figcaption b{color:var(--ink);font-weight:500;font-style:italic;margin-right:8px}
+aside{max-height:860px;overflow:auto;padding:18px 0 22px 28px}
+aside h2{font:italic 300 32px/1.08 var(--sans);letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+aside h3{font:italic 400 17px/1.3 var(--sans);margin:22px 0 8px;padding-top:12px;border-top:1px solid var(--navy)}
+aside p{margin:8px 0}.serif{font-size:18px}
+.eyebrow{font-size:14.5px;color:var(--mute);margin:10px 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.small{font-size:14.5px;color:var(--mute)}.hot{font-style:italic}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.stats div{border-top:1px solid var(--navy);padding-top:6px}.stats dt{font:300 30px/1 var(--sans);font-variant-numeric:lining-nums tabular-nums}.stats dd{margin:3px 0 0;font-size:13.5px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.acc details{border-top:1px solid var(--shallow)}.acc details:last-child{border-bottom:1px solid var(--shallow)}.acc summary{list-style:none;cursor:pointer;padding:11px 22px 11px 0;position:relative;display:flex;flex-direction:column;gap:1px}.acc summary::-webkit-details-marker{display:none}.acc summary::after{content:'+';position:absolute;right:2px;top:9px;font-size:20px;color:var(--mute)}.acc details[open] summary::after{content:'\2212'}.acc summary b{font:italic 400 18px/1.25 var(--sans);transition:padding .2s}.acc summary:hover b{padding-left:6px}.acc summary em{font-style:normal;font-size:13px;color:var(--mute)}.acc .chips{padding:2px 0 10px}.acc .more{background:none;border:0;padding:0 0 14px;font-size:13.5px;font-style:italic;color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:3px}.acc .more:hover{color:var(--navy)}.shift{list-style:none;margin:6px 0 0;padding:0}.srow{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:3px 10px;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--shallow);padding:9px 0 10px;text-align:left;cursor:pointer}.srow b{grid-column:1/-1;font:italic 400 17px/1.25 var(--sans);transition:padding .2s}.srow:hover b{padding-left:6px}.srow .sb{display:block;height:5px;background:var(--shore)}.srow .sb i{display:block;height:100%;min-width:2px}.srow em{font-style:normal;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{background:none;border:0;border-bottom:1px solid var(--mid);padding:2px 0;margin:0 8px 2px 0;cursor:pointer;text-align:left;font-size:14.5px;transition:border-color .18s}
+.chip i{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}.chip:hover{border-bottom-color:var(--navy)}
+.plist{list-style:none;margin:0;padding:0}.plist li{border-bottom:1px solid var(--mid)}
+.row{background:none;border:0;text-align:left;padding:8px 0;cursor:pointer;width:100%;font-size:15.5px;line-height:1.35;transition:padding .2s,background .2s}.row:hover{background:var(--shore);padding-left:8px}
+.row b{font-weight:400;font-style:italic;margin:0 8px 0 6px;white-space:nowrap}.row small{display:block;color:var(--mute);margin:2px 0 0 25px;font-size:13.5px}
+.back{background:none;border:0;border-bottom:1px solid var(--navy);padding:2px 0;cursor:pointer}
+.erabar{display:grid;gap:6px;margin:10px 0}.erabar>div{display:grid;grid-template-columns:104px 1fr 62px;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.bar{height:10px;background:var(--white);border:1px solid var(--navy)}.bar div{height:100%}.erabar em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
+canvas.glyph{display:block;width:100%;height:120px;background:var(--shore);border:1px solid var(--shallow);margin:12px 0 4px}
+@media (max-width:980px){.sheet{grid-template-columns:1fr}.fig{border-right:0;padding-right:0;border-bottom:1px solid var(--shallow)}aside{padding-left:0}aside{max-height:none}}
+</style>
+<div class="band work"><div class="in"><div class="sheet">
+  <div class="fig">
+    <div class="views lead" role="group" aria-label="Drawing"><span class="vl" aria-hidden="true">View as</span>
+      <button type="button" data-view="network" aria-pressed="true">The network</button>
+      <button type="button" data-view="blocks" aria-pressed="false">The landscape</button>
+      <button type="button" class="tool" id="lucky">Surprise me</button>
+    </div>
+    <div class="ctl">
+      <div class="modes" id="modes" role="group" aria-label="Group concepts by">
+        <span class="gl" aria-hidden="true">Group by</span>
+        <button type="button" data-mode="lenses" aria-pressed="true">Policy debates</button>
+        <button type="button" data-mode="themes" aria-pressed="false">Research fields</button>
+        <button type="button" data-mode="places" aria-pressed="false">Countries</button>
+      </div>
+      <input type="search" id="q" placeholder="Search papers and concepts" aria-label="Search papers and concepts">
+      <label for="f-pp" id="pp-wrap"><input type="checkbox" id="f-pp"> Paper-to-paper links</label>
+    </div>
+    <p class="modenote" id="modenote">Six current policy debates. A paper can belong to several of them.</p>
+    <figure id="figure">
+      <div class="stage"><canvas id="cv" aria-label="Interactive drawing of themes, concepts and papers"></canvas><div id="mlist" hidden></div>
+        <div id="crumbs"></div>
+        <div id="zoom" hidden><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zin" aria-label="Zoom in">+</button></div>
+      </div>
+      <div id="scrub">
+        <button type="button" id="play" aria-pressed="false">Play</button>
+        <div class="track"><input type="range" id="time" min="1" max="104" step="1" value="104" aria-label="Show the series up to this working paper">
+          <div class="ticks"><span>WP 1 · Lall Programme</span><span style="left:34%">WP 36 · TMCD</span><span style="left:86.4%">WP 90 · TIDE</span><span class="end">WP 103</span></div></div>
+        <div id="tlabel"></div>
+      </div>
+      <figcaption><b id="figno">Fig. 1</b><span id="hint"></span></figcaption>
+    </figure>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</div></div></div>
+
+<style>
+.latest{background:var(--shallow);padding-top:44px;padding-bottom:56px}
+.latest h2,.method h2{font:300 clamp(28px,3.2vw,42px)/1.1 var(--sans);letter-spacing:-.015em;margin:0 0 6px;text-align:center;text-wrap:balance}
+.latest .note{text-align:center;color:var(--trench);margin:0 auto 28px;max-width:60ch}
+#latest{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:980px){#latest{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){#latest{grid-template-columns:1fr}}
+.card{display:grid;gap:6px;align-content:start;width:100%;height:100%;background:var(--white);border:1px solid var(--mid);padding:16px 18px 18px;text-align:left;cursor:pointer;transition:box-shadow .25s,transform .25s}
+.card:hover{box-shadow:8px 8px 0 var(--mid);transform:translate(-2px,-2px)}
+.card canvas.glyph{height:150px;margin:0 0 8px}
+.card .eyebrow{margin:0}.card strong{font:400 22px/1.18 var(--sans);letter-spacing:-.005em;text-wrap:balance}.card em{color:var(--mute);font-size:15px}
+</style>
+<style>
+.sec{padding-top:44px;padding-bottom:48px}.sec h2{font:300 clamp(28px,3.2vw,42px)/1.1 var(--sans);letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+.sec .for{color:var(--trench);max-width:76ch;margin:0 0 18px}.sec .small{max-width:92ch;margin-top:12px}
+.scroll{overflow-x:auto}#lineage svg{display:block;width:100%;min-width:900px;height:auto}#lineage text{font-family:var(--sans);fill:var(--navy);font-size:14px}#lineage .s{font-size:13px;fill:var(--mute)}#lineage .i{font-style:italic}
+.clk{cursor:pointer}.clk:hover text{text-decoration:underline}.clk:focus-visible{outline:2px solid var(--navy)}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 34px}
+.blk h3{font:italic 400 19px var(--sans);margin:0 0 6px;padding-top:8px;border-top:1px solid var(--navy)}
+.hd,.rw{display:grid;grid-template-columns:minmax(0,1fr) 62px 44px 44px;gap:3px;align-items:center;font-size:14.5px}
+.hd b{font-weight:400;font-style:italic;font-size:12px;line-height:1.1;color:var(--mute);text-align:center}
+.rw{padding:1px 0}.rw .nm{background:none;border:0;padding:0;text-align:left;cursor:pointer;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rw .nm:hover{text-decoration:underline}
+.rw .cl{display:block;font-style:normal;font-size:12px;text-align:center;height:22px;line-height:20px;border:1px solid var(--shallow);padding:0;font-variant-numeric:tabular-nums}
+.rw button.cl{cursor:pointer;transition:transform .15s,box-shadow .15s}.rw button.cl:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--deep);border-color:var(--navy)}
+@media(max-width:900px){#grid{grid-template-columns:1fr}}
+</style>
+<div class="band sec"><div class="in">
+  <h2>Where the ideas come from</h2>
+  <p class="for">The authors the series cites most, and the concepts of the papers that cite them. Select an author or a concept to see the papers.</p>
+  <div class="scroll" id="lineage"></div>
+  <p class="small">Listed: authors cited in at least 15 documents, or in at least 4 of the 15 since WP 90. A paper is not counted as citing its own author.</p>
+</div></div>
+<div class="band sec" style="background:var(--shore)"><div class="in">
+  <h2>Legacy and new, concept by concept</h2>
+  <p class="for">Each number is the percentage of that series' documents using the concept; darker means more. Select a number to list those working papers, or a concept name to see it across all series.</p>
+  <div id="grid"></div>
+  <p class="small">Columns: the Lall Programme series (WP 1–35), TMCD (36–89), TIDE (90–103), split by the series name printed on each paper's cover. A blank cell means no document passed the threshold.</p>
+</div></div>
+<div class="band latest"><div class="in">
+  <h2>Latest from the TIDE series</h2>
+  <p class="note">Each drawing is built from the paper itself: one block per concept it uses, taller where the concept runs deeper in the series.</p>
+  <ol id="latest"></ol>
+</div></div>
+
+<style>
+.sea{display:block;width:100%;height:clamp(100px,13vw,190px);margin-bottom:-1px;background:var(--shallow)}
+.method{background:var(--navy);color:var(--white);padding-top:10px;padding-bottom:64px}
+.method h2{text-align:left;margin-bottom:22px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 44px}
+.method h3{font:italic 400 19px var(--sans);margin:0 0 8px;padding-top:10px;border-top:1px solid var(--white)}
+.method p{margin:0;font-size:16.5px;line-height:1.5;color:var(--shallow)}
+@media (max-width:900px){.mgrid{grid-template-columns:1fr}}
+</style>
+<svg class="sea" viewBox="0 0 1280 200" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#B3C0CF" d="M0 60 C220 36 380 84 620 58 C860 32 1040 44 1280 56 V200 H0Z"/>
+  <path fill="#8496AC" d="M0 104 C200 122 420 86 660 102 C900 118 1080 94 1280 106 V200 H0Z"/>
+  <path fill="#14325A" d="M0 148 C240 132 460 160 700 142 C940 124 1100 142 1280 136 V200 H0Z"/>
+  <path fill="#002147" d="M0 182 C260 168 520 190 760 176 C1000 162 1140 178 1280 174 V200 H0Z"/>
+</svg>
+<section class="band method"><div class="in">
+  <h2>How it was built, and what it cannot tell you</h2>
+  <div class="mgrid">
+  <div><h3>Sources</h3><p>The working-paper listings on oxfordtmcd.org (WP 1-89, briefs, reports) and oxford-tide.org (WP 90-103), read in December 2026. 110 PDFs were opened and their text extracted. WP 73 has no PDF on its page and the OPEC Fund article is hosted elsewhere, so both are tagged from title and abstract. WP 100 is announced but not yet published and is left out. WP 74 and the trade report were read to page 120, the thesis to page 150.</p></div>
+  <div><h3>Links</h3><p>Each concept is a fixed list of search terms. A paper is linked to a concept when a term is in its title, or at least twice in its abstract, or at least 6 times in the body at 10 or more per 10,000 words and 1.5 times the corpus average, with reference lists cut off first. Thirteen links were removed by hand after reading the matching sentences. Paper-to-paper links are computed from shared concepts, with rare concepts weighted more. They show likeness, not citation. A policy debate counts a document only when it uses at least two of the theme's concepts; two themes are stricter and require the named concept itself (AI or automation; minerals or natural resources).</p></div>
+  <div><h3>Limits</h3><p>Term matching finds what a paper talks about, not what it argues, and misses a topic discussed in other words. The seven research fields and the six policy debates are editorial groupings, and the debates were chosen in December 2026. Series dates are those shown on the TIDE site and are approximate for older papers. The three series follow the name printed on the papers' covers: SLPTMD up to WP 35, TMD or TMCD from WP 36, TIDE from WP 90. This was read on 51 of the 89 covers, including every paper from WP 30 to WP 41, with no exception found; the rest are assumed to follow. The time slider follows series numbers, so the undated reports appear only at the end.</p></div>
+  </div>
+</div></section>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
